@@ -1,0 +1,31 @@
+media:
+  input: uploads
+  output: /uploads
+content:
+  - name: about
+    label: 首页和自我介绍
+    type: file
+    path: content/about.md
+    fields:
+      - { name: name, label: 名字, type: string, required: true }
+      - { name: intro, label: 首页一句话, type: text, required: true }
+      - { name: github, label: GitHub 主页地址, type: string }
+      - { name: body, label: 关于我, type: rich-text }
+  - name: works
+    label: 作品集
+    type: collection
+    path: content/works
+    filename: "{primary}.md"
+    view:
+      fields: [title, year, order]
+      default: { sort: order, order: asc }
+    fields:
+      - { name: title, label: 作品名, type: string, required: true }
+      - { name: year, label: 年份, type: number }
+      - { name: category, label: 类别, type: string }
+      - { name: summary, label: 简介, type: text }
+      - { name: cover, label: 封面, type: image }
+      - { name: link, label: 作品链接（https 开头）, type: string }
+      - { name: order, label: 排序（数字越小越靠前）, type: number }
+      - { name: draft, label: 暂不展示, type: boolean, default: false }
+      - { name: body, label: 作品详情, type: rich-text }
