@@ -6,7 +6,7 @@
 
 1. 用 GitHub 登录 [Pages CMS](https://app.pagescms.org/)，安装时只授权 `Ste1venn/Javen-s-Web`。
 2. 打开该仓库的 `main` 分支。在「首页和自我介绍」改名字、简介、GitHub 地址和关于我。
-3. 在「作品集」新建、编辑或删除作品。只填作品名也能发布。封面建议用 16:9 的横图。
+3. 在「实习项目」「作品集」或「思考」里新建、编辑或删除文章。封面建议用 16:9 的横图。新文章的「互动示例」留空即可。
 4. 保存后 GitHub Actions 会自动更新网站。排序数字越小越靠前，留空排在后面。
 
 想暂时从网站撤下作品，勾选「暂不展示」。仓库是公开的，草稿、上传文件和提交记录仍可被访问，请勿保存私密内容。
@@ -14,6 +14,8 @@
 ## 直接用 GitHub 更新
 
 - [修改首页和介绍](https://github.com/Ste1venn/Javen-s-Web/edit/main/content/about.md)
+- [实习项目](https://github.com/Ste1venn/Javen-s-Web/tree/main/content/cases)放案例。首页的栏目标题、时间和概述在 `content/about.md`。
+- [思考](https://github.com/Ste1venn/Javen-s-Web/tree/main/content/notes)放短文。填上 `related: evaluation`，就会自动与 `evaluation.md` 双向关联。项目撤下后链接自动隐藏。案例和个人作品请用不同的文件名。
 - [管理已有作品](https://github.com/Ste1venn/Javen-s-Web/tree/main/content/works)，每件作品对应一个 Markdown 文件。编辑后点 **Commit changes**，或从文件菜单选择 **Delete file** 删除。
 - [上传图片](https://github.com/Ste1venn/Javen-s-Web/upload/main/uploads)，然后在封面栏填 `/uploads/文件名.webp`，后缀与图片一致。
 - [新建作品](https://github.com/Ste1venn/Javen-s-Web/new/main/content/works)，文件名用 `my-project.md` 这样的格式，粘贴下面的模板。已有作品改名时，保留文件名能让详情页地址不变。
@@ -37,6 +39,8 @@ draft: false
 cover: /uploads/example.jpg
 link: https://example.com
 ```
+
+实习案例的互动演示使用虚构数据。请继续避免上传内部截图、原始记录、真实评测数字或个人资料。演示逻辑在 `assets/demos.js`，现有 `demo` 值分别为 `counts`、`history`、`evaluation`、`orders`。去掉该字段，详情页就会改用封面。
 
 ## 本地预览
 

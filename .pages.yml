@@ -9,8 +9,28 @@ content:
     fields:
       - { name: name, label: 名字, type: string, required: true }
       - { name: intro, label: 首页一句话, type: text, required: true }
+      - { name: feature, label: 实习栏目标题, type: string }
+      - { name: period, label: 实习时间, type: string }
+      - { name: overview, label: 实习概述, type: text }
       - { name: github, label: GitHub 主页地址, type: string }
       - { name: body, label: 关于我, type: rich-text }
+  - name: cases
+    label: 实习项目
+    type: collection
+    path: content/cases
+    filename: "{primary}.md"
+    view:
+      fields: [title, category, order]
+      default: { sort: order, order: asc }
+    fields:
+      - { name: title, label: 项目名, type: string, required: true }
+      - { name: category, label: 方向, type: string }
+      - { name: summary, label: 核心问题, type: text }
+      - { name: cover, label: 封面, type: image }
+      - { name: demo, label: 互动示例（新案例留空）, type: string }
+      - { name: order, label: 排序, type: number }
+      - { name: draft, label: 暂不展示, type: boolean, default: false }
+      - { name: body, label: 案例正文, type: rich-text }
   - name: works
     label: 作品集
     type: collection
@@ -26,6 +46,23 @@ content:
       - { name: summary, label: 简介, type: text }
       - { name: cover, label: 封面, type: image }
       - { name: link, label: 作品链接（https 开头）, type: string }
+      - { name: linkLabel, label: 链接文字, type: string }
+      - { name: demo, label: 互动示例（新作品留空）, type: string }
       - { name: order, label: 排序（数字越小越靠前）, type: number }
       - { name: draft, label: 暂不展示, type: boolean, default: false }
       - { name: body, label: 作品详情, type: rich-text }
+  - name: notes
+    label: 思考
+    type: collection
+    path: content/notes
+    filename: "{primary}.md"
+    view:
+      fields: [title, category, order]
+      default: { sort: order, order: asc }
+    fields:
+      - { name: title, label: 标题, type: string, required: true }
+      - { name: category, label: 话题, type: string }
+      - { name: related, label: 关联项目文件名（去掉 .md）, type: string }
+      - { name: order, label: 排序, type: number }
+      - { name: draft, label: 暂不展示, type: boolean, default: false }
+      - { name: body, label: 正文, type: rich-text }

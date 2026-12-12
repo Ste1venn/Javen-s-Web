@@ -18,7 +18,7 @@ img { display: block; max-width: 100%; height: auto }
 a { color: inherit; text-decoration: none }
 a:focus-visible { outline: 2px dashed; outline-offset: 5px }
 h1, h2, h3, p { margin: 0 }
-header, nav, .brand, .external, .hero, .button, .more, .back, footer, footer a {
+header, nav, .brand, .external, .hero, .button, .reading, .back, footer, footer a {
   display: flex;
   align-items: center;
 }
@@ -28,7 +28,7 @@ header { height: 100px }
 .brand img { transition: transform .5s }
 .brand:hover img { transform: rotate(90deg) }
 nav { gap: clamp(26px,3.2vw,52px); font-size: 15px; font-weight: 500 }
-.external, .back, footer a, .more { width: fit-content; gap: 5px }
+.external, .back, footer a, .reading { width: fit-content; gap: 5px }
 nav a, .back, footer a, .external { transition: color .2s }
 nav a:hover, .back:hover, footer a:hover, .external:hover { color: #777 }
 .arrow { width: 1.25em; height: 1.25em; flex-shrink: 0 }
@@ -36,11 +36,11 @@ nav a:hover, .back:hover, footer a:hover, .external:hover { color: #777 }
 .down { transform: rotate(90deg) }
 .up { transform: rotate(-90deg) }
 .left { transform: rotate(180deg) }
-.hero { padding: clamp(48px,5vw,76px) 0 clamp(72px,7.4vw,110px) }
+.hero { padding: clamp(35px,3.6vw,60px) 0 clamp(58px,5.5vw,84px) }
 .hero > div { max-width: 60% }
 h1 { font-size: clamp(48px,7.6vw,106px); line-height: 1.04; letter-spacing: -.061em }
 .hero h1 { margin-left: -.055em }
-.hero p { font-size: clamp(16px,1.4vw,20px); color: var(--gray); margin: 23px 0 35px; line-height: 1.8 }
+.hero p { max-width: 26em; white-space: pre-line; text-wrap: balance; font-size: clamp(16px,1.4vw,20px); color: var(--gray); margin: 23px 0 35px; line-height: 1.8 }
 .button {
   border-radius: 30px;
   padding: 13px 23px 13px 25px;
@@ -53,28 +53,44 @@ h1 { font-size: clamp(48px,7.6vw,106px); line-height: 1.04; letter-spacing: -.06
   transition: background .2s;
 }
 .button:hover { background: #333 }
-.button svg, .more svg { transition: translate .25s }
+.button svg, .reading svg { transition: translate .25s }
 .button:hover svg { translate: 0 3px }
-.knot { width: 39%; margin-right: 2% }
-#work, #about, footer { border-top: var(--rule) }
-#work, #about { padding: 44px 0 88px }
+.knot { width: 35%; margin-right: 3% }
+#work, #cases, #notes, #about, footer { border-top: var(--rule) }
+#work, #cases, #notes, #about { padding: 44px 0 88px }
 h2 { font-size: clamp(26px,2.35vw,34px); letter-spacing: -.04em; line-height: 1.25 }
 sup { font: 500 14px/1 "Helvetica Neue", Arial, sans-serif; margin-left: 12px; letter-spacing: 0; color: var(--gray); vertical-align: top; display: inline-block; margin-top: 4px }
-.project { display: grid; grid-template-columns: 55% minmax(0,1fr); gap: 7%; align-items: center; margin-top: 36px }
-.project + .project { margin-top: 60px }
+
+.actions, .section-title, .byline, .next { display: flex; align-items: center }
+.actions { gap: 30px }
+.reading { gap: 9px; font-size: 15px }
+.reading:hover svg, .next:hover svg { translate: 4px 0 }
+.section-title, .byline { justify-content: space-between }
+.overview { color: var(--gray); margin-top: 15px; line-height: 1.85 }
+.gallery { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 44px 3%; margin-top: 32px }
+#cases .gallery { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 2.4% }
+#cases .cover { aspect-ratio: 1.65 }
+.project, .description { min-width: 0 }
 .cover { aspect-ratio: 16/9; background: #eee; overflow: hidden; display: grid; grid-template: 100% / 100%; place-items: center; border-radius: 10px }
 .cover span { color: #bbb; font-size: 72px; letter-spacing: -.05em }
 .cover img { width: 100%; height: 100%; object-fit: cover; transition: transform .65s cubic-bezier(.22,.61,.36,1) }
 .project:hover img { transform: scale(1.035) }
 .meta { color: var(--gray); font-size: 14px }
 .meta span { color: #aaa; margin: 0 9px }
-h3 { margin: 15px 0 10px; font-size: clamp(26px,2.4vw,36px); letter-spacing: -.04em }
-.description p, .empty { color: var(--gray); line-height: 1.9; max-width: 24em }
-.empty { margin-top: 2rem }
-.more { margin-top: 28px; font-size: 15px; font-weight: 500; gap: 7px }
-.project:hover .more svg { translate: 3px -3px }
+h3 { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 18px 0 6px; font-size: clamp(20px,1.75vw,26px); letter-spacing: -.035em }
+h3 svg { max-width: 22px }
+.description p, .empty { text-wrap: balance; color: var(--gray); line-height: 1.8; font-size: 15px }
+.description .meta { margin-bottom: 7px; font-size: 13px }
+.project svg, .row svg, .next svg { transition: translate .25s }
+.project:hover svg, .row:hover svg { translate: 3px -3px }
+#notes h2 { margin-bottom: 25px }
+.row { display: grid; grid-template-columns: 17% 1fr auto; align-items: center; gap: 15px; padding: 24px 0; font-size: clamp(17px,1.55vw,21px); font-weight: 500; line-height: 1.5 }
+.row + .row { border-top: var(--rule) }
+.row:hover { color: #666 }
+.row .meta { font-weight: 400 }
+.row svg { width: 20px }
 #about { display: grid; grid-template-columns: 38% 1fr; padding-top: 68px }
-.prose { color: #444; font-size: 17px; line-height: 1.95 }
+.prose { text-wrap: pretty; color: #444; font-size: 17px; line-height: 1.95 }
 .prose > * { margin: 0 0 1em }
 .prose a { text-decoration: underline; text-underline-offset: .18em }
 .prose pre { overflow: auto }
@@ -83,10 +99,38 @@ h3 { margin: 15px 0 10px; font-size: clamp(26px,2.4vw,36px); letter-spacing: -.0
 footer { padding: 30px 0; font-size: 14px; color: var(--gray) }
 article { margin: 52px auto 100px; max-width: 800px }
 article h1 { font-size: clamp(38px,5vw,64px); margin: 48px 0 22px; letter-spacing: -.045em }
-article .meta { margin-bottom: 40px }
+article.note { max-width: 720px }
+.note h1 { font-size: clamp(32px,4vw,50px); text-wrap: balance; line-height: 1.35 }
+.byline { margin-bottom: 36px; font-size: 15px }
+.question { font-size: clamp(20px,2vw,26px); font-weight: 500; margin-bottom: 20px }
+.prose blockquote { margin: 1.5em 0; padding: 0 0 0 1em; border-left: 2px solid #999 }
+.prose li { margin-bottom: .6em }
+.prose ul, .prose ol { padding-left: 1.45em }
+.prose strong { color: var(--ink) }
+aside { border-top: var(--rule); margin-top: 55px; padding-top: 35px }
+aside h2 { font-size: 20px }
+aside .row { font-size: 17px }
+.next { justify-content: flex-end; border-top: var(--rule); padding-top: 26px; margin-top: 36px; gap: 10px }
+.demo { background: #f5f5f5; padding: clamp(18px,3vw,36px); border-radius: 12px; margin-bottom: 36px }
+.caption, .legend { color: #606060; font-size: 14px }
+.choices { display: flex; gap: 6px; margin: 18px 0 25px }
+.choices button { font: inherit; font-size: 14px; color: #333; background: white; border: 1px solid #ccc; border-radius: 22px; padding: 8px 18px; cursor: pointer }
+.choices button[aria-pressed=true] { background: var(--ink); border-color: var(--ink); color: white }
+.result { font-size: 15px; line-height: 1.8; color: #444 }
+.stats { display: flex; justify-content: space-between; margin: 18px 0; padding: 20px 0; border-block: var(--rule); font-size: 14px }
+.stats strong { display: block; font-size: clamp(24px,3vw,38px); letter-spacing: -.04em; line-height: 1.45; color: #111 }
+.dots { display: grid; grid-template-columns: repeat(10,1fr); gap: 9px; margin-bottom: 16px }
+.dots i { width: 55%; max-width: 24px; aspect-ratio: 1; border-radius: 100%; border: 1px solid #aaa }
+.dots .filled { background: #111; border-color: #111 }
+.dots .extra { background: #aaa }
+.events { margin-bottom: 20px }
+.events div { display: grid; grid-template-columns: 20% 35% 1fr; padding: 11px 0; border-bottom: var(--rule) }
+.missing { opacity: .36; text-decoration: line-through }
+
 .detail { width: 100%; border-radius: 10px; margin-bottom: 42px }
 @media (max-width: 760px) {
   .wrap { width: 88% }
+  nav .external { display: none }
   header { height: 76px }
   .brand { font-size: 21px; gap: 6px }
   .brand img { width: 26px }
@@ -97,13 +141,22 @@ article .meta { margin-bottom: 40px }
   .hero p { margin: 16px 0 24px; font-size: 15px }
   .button { font-size: 14px; padding: 11px 20px; gap: 12px }
   .knot { width: min(74%,320px); margin: 38px auto 0 }
-  #work, #about { padding: 32px 0 56px }
-  #about, .project { grid-template-columns: 100%; gap: 25px }
-  .project { margin-top: 25px }
-  .project + .project { margin-top: 44px }
-  h3 { margin: 6px 0 }
+  #work, #cases, #notes, #about { padding: 32px 0 56px }
+  #about { grid-template-columns: 100%; gap: 25px }
+  .gallery, #cases .gallery { grid-template-columns: 1fr; gap: 36px; margin-top: 25px }
+  .actions { gap: 22px }
+  .reading, .overview { font-size: 14px }
+  .row { grid-template-columns: 1fr auto; gap: 6px 14px; padding: 19px 0 }
+  .row .meta { grid-column: span 2 }
+  #notes h2 { margin-bottom: 12px }
+  .choices button { flex: 1; padding: 9px 2px; font-size: 13px }
+  .result, .events div, .stats, .caption, .legend { font-size: 13px }
+  .dots { gap: 5px }
+  .dots i { width: 70% }
+  .byline { margin-bottom: 24px; font-size: 14px }
+  .question { font-size: 19px }
+  h3 { margin: 13px 0 4px }
   .meta { font-size: 13px }
-  .more { margin-top: 15px }
   .prose { font-size: 16px }
   article { margin: 30px auto 60px }
 }
