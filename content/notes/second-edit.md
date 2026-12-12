@@ -1,9 +1,11 @@
 ---
 title: 我想把第二次编辑也做进演示里
 category: 产品验收
-topic: AI 与产品
+topic: "AI 与协作"
 order: -23
 related: ibeauty, personal-website
+summary: "演示要往后延长一分钟：作者下载后插一段、改标题、加表格行，结构和导航都要还对得上。"
+date: "2026-12-12"
 ---
 做 Word 排版工具时，我最想展示的是两张图。左边一份乱糟糟的原稿，右边一份整齐的成品。两张图往中间一放，几乎不用写介绍。
 

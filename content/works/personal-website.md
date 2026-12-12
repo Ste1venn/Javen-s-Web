@@ -7,6 +7,7 @@ cover: /uploads/website.webp
 link: https://github.com/Ste1venn/Javen-s-Web
 linkLabel: 查看网站源码
 order: 4
+date: "2026-12-12"
 ---
 上一版个人网站有前端、后端和一个能检索我笔记的 AI 助手。这次重做时，我先想了想，下周再打开这个仓库，我最可能要干什么？
 

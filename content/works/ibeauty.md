@@ -7,6 +7,7 @@ cover: /uploads/ibeauty.webp
 link: https://github.com/Ste1venn/iBeauty
 linkLabel: 查看原型源码
 order: 3
+date: "2026-12-12"
 ---
 我想把一份排版混乱的文档整理好，再交还给写它的人。对方拿到文件，第一件事很可能就是改一段话、加一个标题。
 

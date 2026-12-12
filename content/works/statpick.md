@@ -8,6 +8,7 @@ link: https://ste1venn.github.io/statpick/
 linkLabel: 打开训练场
 demo: orders
 order: 1
+date: "2026-12-12"
 ---
 ## 一道题，两个都算对的答案
 

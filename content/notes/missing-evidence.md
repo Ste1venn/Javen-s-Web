@@ -2,8 +2,10 @@
 title: 一份没打开的附件，算谁的错误？
 category: AI 评测
 related: evaluation
-topic: AI 与产品
+topic: "AI 与协作"
 order: -2
+summary: "「没看到作品」要分清是申请没附，还是系统没把附件送到模型面前；两种情况修的地方不同。"
+date: "2026-12-12"
 ---
 假设两份初筛记录，最后都写着「没看到可以验证的作品」。
 
