@@ -81,3 +81,22 @@
 - 搜索只索引标题+正文（不含 summary）：与输入框提示一致，如实命中非缺陷；若要搜摘要需改口径并改提示语，留待业主决定。
 - discovery/visits/search 月份仍空、日期仍为入库日、contact 留空只显示 GitHub：业主已定，不动。
 - 本轮之后无已知实质残留：剩余项均为上列已裁决取舍（每项有二选一证据或业主决定在案）。若后续审出新实质问题，仍按「逐页审→修→PR」循环重开新一轮。
+
+## 第 4 轮（2026-12-12，分支 Ste1venn/javen-web-round4，基于 main@35aa5e1）
+
+### 审计覆盖（停轮确认前独立重审，方法与结论）
+- 文案：38 篇全量通读（about+6 案例+4 作品+27 笔记正文与 frontmatter）。数字复算全过：metrics 600/10=60、600/4=150、12 对 20/8/25 的 −40%/+50%/48%；source-mix 三段 30%/35%、10%/11.25%、26→16 与 30.25 期望值、+4.25/−14.25pp 闭环；review-queue 60/126 分钟、漏 6/1、最差顺序 3 份符合；matched 表 28/12/12/48 与第二组 20/5 差 15；denominator 100%/1.6；weekly-report ±25%；StatPick 36×3=108、30+25+25+20=100；discovery 十人命中六人返回。半角标点夹中文扫描只命中列表号、小数、千分位与表格对齐符，非缺陷。六案例 summary/stageLine/outcome/evidence 互不复读、不矛盾。
+- 导出：脚本逐页核 37 个详情页的 description/og:description/og:title/og:url/canonical/twitter:card/twitter:image 与 JSON-LD（headline/description/datePublished/url/image），与 frontmatter 逐一相等、零错误；首页 Person JSON-LD、归档描述正确；sitemap 39 条 URL 与线上逐条一致（curl 实测两方相同）、lastmod 全为入库日；六张案例 OG PNG 均为 1200×630（14.8–39.1KB），逐张看图与对应 SVG 封面同图。
+- 排版：ego-browser 三档 1440/390/380 逐页截图 15 页（首页、归档、6 案例、4 作品、four-months/source-mix/review-queue），45 次加载全部 `scrollWidth==clientWidth` 且无元素越界；重点看了首页 hero 与管线、案例机制图与 demo、归档筛选、管理页表格、长文标题分行与桌面 dock，均无溢出、无标题挂尾异常。
+- 无障碍：键盘走查归档全序（品牌→导航→搜索框→筛选按钮），搜索键入「报名率」只剩 source-mix 且 URL 带 q；metrics 滑杆方向键可调、live 区更新（seen=2 → 净新增 6、¥100）；StatPick 复选框空格可切换；焦点为 2px dashed；dock 链接聚焦即展开为 13px/#111。对比度按实测色值复算全部文字达 AA：#666 白底 5.74、#595959 白底 7.0/灰底 6.42、#606060 demo 灰底 5.77、#555 灰底 6.84、placeholder #595959 7.0、nav hover #666 5.74、button 白字黑底 18.88；72px 封面回退数字 #767676/#eee 为 3.91，按大字 AA（3:1）过且现站无此渲染；blockquote 边框 #999 是装饰边、正文 #222 达 15.91。reduced-motion 实测：matchMedia 命中、管线生长脚本不注入只留完整黑线、scroll-behavior 变 auto、translate/transition 清零，切回 no-preference 恢复。alt/coverAlt 与图实逐张核：四件 works 封面 webp 与六张案例 SVG/OG 均与 coverAlt 相符（StatPick 黑封面波纹、reader 三叠卡代码符号、iBeauty 的 Aa 与页眉、本站首页界面）。
+- 降级：剥全部站点 `<script>` 的 dist 副本在真实浏览器渲染——归档 27 条全可见、搜索与筛选保持 hidden；六案例机制图 naturalWidth>0 且正文、表格完整；demo 为空位但正文表格等价信息在；首页 6 段管线静态完整、无生长层；dock 不生成。注：浏览器探针报每页有 1 个 script，是 ego 自动化注入脚本，站点脚本确已剥离（无 dock/无 demo 内容/筛选 hidden 可证）。
+- 性能：dist 共 1.31MB；site.css 20517B（gzip 5659B，不压缩的裁决不变）。knot 选档冷缓存实测：1440/DPR2 与 390/DPR2、380/DPR2 均选 880w 小图（143KB），1440/DPR3 选 1480w。同一 profile 里先下过大图再缩窗会复用缓存大图，属 UA 允许的缓存复用、冷访问不付此费，不算缺陷。首页卡片图全 lazy，hero 有 fetchpriority=high；案例机制图与作品详情图在首屏 lead 内保持急加载。
+- 构建/CMS：validate 正测试通过，隔离副本九项负测试全拒并报字段名——删 stageLine、date 2026-02-30、stage 错字、cover 无 coverAlt、coverAlt 无 cover、related 不存在、缺 OG PNG、demo 非白名单、works 封面无 coverAlt；恢复通过。.pages.yml 四表字段与 validate 必填一致（cases 六必填全对齐），README 模板与字段约定逐一对齐，workflow 为 push/PR/main+手动触发、PR 不部署。CSS 75 个类在 dist HTML/JS/build 中全有引用，build.js 无未用常量，六张 SVG 无脚本节点与空文本节点。
+
+### 发现并修复（1 处实质缺陷）
+- evaluation 案例 threshold demo 的 caption 写「人工推荐 15 份」，但演示样本只有案例正文表格的三份虚构申请、漏人统计也只算这三份；「15 份」是 capacity demo（review-queue 数据：人工推荐 15 份）沿用旧评测 demo 时残留的数字，与本页正文和 demo 内样本自相矛盾。改为「取案例正文的三份虚构申请」，`assets/demos.js` 一行。改后 `node validate.js` 与 `npm run build` 通过，URL 不变。
+
+### 仍存疑（未改，原因写死）
+- `content/about.md` 的 `date` 字段无人消费：build 从不读 profile.date，.pages.yml 的 about 表单也没有该字段，validate 也不要求它。删或留对渲染零影响，本轮只记录不删——是否给 about 正规加日期字段（连同 CMS 表单与消费方）留待业主决定，不为清理而清理。
+- knot 先大图后小窗的缓存复用、笔记 OG 回退 knot、demo 无 JS 空位、CSS 不压缩不 token 化、月份留空与入库日、contact 留空：均为前几轮已裁决取舍，本轮实测未发现新的失败证据，不重开。
+- 本轮除上列 caption 一处外无其他实质缺陷；该处修复合并后，可按停轮规则收束——后续若再审出，将按同一流程重开新一轮。
