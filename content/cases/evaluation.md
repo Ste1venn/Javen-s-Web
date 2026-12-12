@@ -2,6 +2,7 @@
 title: AI 初筛评测
 category: AI Evals
 summary: 想让模型少漏人，要多看多少份材料？
+stageLine: "帮排面试的人在少漏人与多看材料之间定门槛。"
 outcome: 搭建历史样本评测和新旧系统并行对照。四版回测里漏人减少，推荐名单中符合人工标准的比例也下降。
 status: 离线评测与并行试跑
 cover: /uploads/evaluation.svg

@@ -15,7 +15,7 @@
 
 ## 字段约定
 
-- 每篇文章都要有 `date`（发布日期，表单里用日期选择器）和 `summary`（能独立摘读的一两句）；案例另有 `stage`（管线阶段）、`evidence`（已做的过程事实与下一步验证，不编数字）、`coverAlt`（封面机制说明，与 `cover` 成对填写）。排序仍用 `order`（数字越小越靠前），留空时按日期新到旧。
+- 每篇文章都要有 `date`（发布日期，表单里用日期选择器）和 `summary`（能独立摘读的一两句）；案例另有 `stage`（管线阶段）、`stageLine`（管线一句话，点明这一阶段帮谁判断什么，不复读 `summary`）、`evidence`（已做的过程事实与下一步验证，不编数字）、`coverAlt`（封面机制说明，与 `cover` 成对填写）。排序仍用 `order`（数字越小越靠前），留空时按日期新到旧。
 - 互动示例只保留改一个量、看到结果的四种：`counts`（净新增计数）、`orders`（均值与中位数）、`threshold`（门槛拖动）、`capacity`（复核预算）。其余情况留空，页面靠机制图与正文静态阅读。
 - 笔记的 `topic` 只填三条路径之一：数据与口径、AI 与协作、写与学；`category` 写更具体的话题。
 
@@ -42,7 +42,9 @@ draft: false
 这里写作品详情，可以分段，也可以加图片和链接。
 ```
 
-可选的封面和外链写在第二个 `---` 之前。正文中的图片可用 `![图片描述](/uploads/example.jpg)`。案例模板另加 `stage`、`month`（正文能证才填）、`evidence`、`coverAlt`、`status`、`outcome`。
+可选的封面和外链写在第二个 `---` 之前。正文中的图片可用 `![图片描述](/uploads/example.jpg)`。案例模板另加 `stage`、`stageLine`、`month`（正文能证才填）、`evidence`、`coverAlt`、`status`、`outcome`。
+
+案例封面是 SVG 时，分享卡片用仓库内的光栅图：改完 SVG 后运行 `npm run og` 重新生成并提交 `assets/og/<案例文件名>.png`（1200×630，脚本用本机 Chrome 渲染；CI 只校验文件存在，不重新渲染）。
 
 ## 笔记与案例
 

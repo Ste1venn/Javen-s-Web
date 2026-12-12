@@ -46,10 +46,12 @@ function checkCollection(type, required) {
 }
 const works = checkCollection('works', ['title', 'date', 'summary'])
 const notes = checkCollection('notes', ['title', 'date', 'summary'])
-const cases = checkCollection('cases', ['title', 'date', 'summary', 'stage', 'evidence'])
+const cases = checkCollection('cases', ['title', 'date', 'summary', 'stage', 'stageLine', 'evidence'])
 for (const c of cases) {
   if (c.cover && !c.coverAlt) fail(`${c.rel}: 有 cover 的案例必须填 coverAlt`)
   if (c.coverAlt && !c.cover) fail(`${c.rel}: 有 coverAlt 却没有 cover，请成对填写`)
+  if (c.cover && String(c.cover).toLowerCase().endsWith('.svg') && !existsSync(`assets/og/${c.slug}.png`))
+    fail(`${c.rel}: 缺少分享卡片光栅图 assets/og/${c.slug}.png（运行 npm run og 生成后提交）`)
 }
 for (const w of works) {
   if (w.cover && !w.coverAlt) fail(`${w.rel}: 有 cover 的作品必须填 coverAlt`)

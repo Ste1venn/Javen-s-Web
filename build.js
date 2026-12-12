@@ -90,10 +90,11 @@ function personJsonLd() {
   if (profile.contact && String(profile.contact).includes('@')) data.email = String(profile.contact).replace(/^mailto:/, '')
   return `<script type="application/ld+json">${JSON.stringify(data)}</script>`
 }
-function articleJsonLd(w, path) {
+function articleJsonLd(w, path, image) {
   const data = { '@context': 'https://schema.org', '@type': 'Article', headline: w.title,
     description: excerpt(w), datePublished: String(w.date), url: siteURL + path,
     author: { '@type': 'Person', name: profile.name, url: siteURL } }
+  if (image) data.image = image
   return `<script type="application/ld+json">${JSON.stringify(data)}</script>`
 }
 
@@ -111,6 +112,8 @@ function layout(title, description, base, content, path = '', ogImage = `${siteU
   <meta property="og:url" content="${siteURL}${path}">
   <meta property="og:type" content="${base === '../../' ? 'article' : 'website'}">
   <meta property="og:image" content="${ogImage}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="${ogImage}">
   <link rel="icon" href="${base}assets/mark.svg">
   <link rel="stylesheet" href="${base}assets/site.css">
   ${extraHead}
@@ -143,7 +146,7 @@ function card(w, i) {
   const isCase = w.type === 'cases'
   const alt = w.coverAlt || (isCase ? w.title : w.title + '截图')
   return `<a class="project" href="${entryPath(w)}">
-    <div class="cover">${isCase ? `<small>${String(i + 1).padStart(2, '0')}</small>` : ''}${w.cover ? `<img src="${escape(asset(w.cover, './'))}" alt="${escape(alt)}" ${i ? 'loading="lazy"' : ''}>` :
+    <div class="cover">${isCase ? `<small>${String(i + 1).padStart(2, '0')}</small>` : ''}${w.cover ? `<img src="${escape(asset(w.cover, './'))}" alt="${escape(alt)}" loading="lazy">` :
       `<span>${String(i + 1).padStart(2, '0')}</span>`}</div>
     <div class="description">
       <h3>${escape(w.title)} ${arrow('right')}</h3>
@@ -178,7 +181,7 @@ function readingShelf(t) {
 function pipelineStages() {
   return cases.map((w, i) => {
     const stage = w.stage || w.category || CASE_STAGES[i] || ''
-    return `<li><a href="${entryPath(w)}"><span class="stage-no">${String(i + 1).padStart(2, '0')}</span><span class="stage-name">${escape(stage)}</span>    <span class="stage-month">${escape(w.month || '')}</span></a></li>`
+    return `<li><a href="${entryPath(w)}"><span class="stage-no">${String(i + 1).padStart(2, '0')}</span><span class="stage-main"><span class="stage-name">${escape(stage)}</span>${w.stageLine ? `<span class="stage-line">${escape(w.stageLine)}</span>` : ''}</span><span class="stage-month">${escape(w.month || '')}</span></a></li>`
   }).join('')
 }
 function flowFigure(w) {
@@ -199,7 +202,7 @@ const home = `
       </div>
       <p class="hero-contact">联系我：${contact || github || '见关于我'}</p>
     </div>
-    <img class="knot" src="assets/knot-small.webp" srcset="assets/knot-small.webp 880w, assets/knot.webp 1480w" sizes="(max-width:760px) 74vw, 35vw" alt="三叶结细线：沿一条闭合曲线画出一束细线，线条疏密形成明暗" width="880" height="713" fetchpriority="high">
+    <img class="knot" src="assets/knot-small.webp" srcset="assets/knot-small.webp 880w, assets/knot.webp 1480w" sizes="(max-width:760px) 74vw, (max-width:1388px) 29.75vw, 413px" alt="三叶结细线：沿一条闭合曲线画出一束细线，线条疏密形成明暗" width="880" height="714" fetchpriority="high">
   </section>
   ${cases.length ? `<section id="cases">
     <div class="section-title"><h2>${feature} · 一条管线</h2><span class="meta">${escape(profile.period)}</span></div>
@@ -311,8 +314,9 @@ function detail(w) {
 for (const w of [...projects, ...notes]) {
   const path = `dist/${w.type}/${w.slug}`
   mkdirSync(path, { recursive: true })
-  const og = w.cover && !String(w.cover).toLowerCase().endsWith('.svg') ? siteURL + asset(w.cover, '') : `${siteURL}assets/knot.webp`
-  writeFileSync(path + '/index.html', layout(escape(w.title) + ' — ' + name, excerpt(w), '../../', detail(w), entryPath(w), og, articleJsonLd(w, entryPath(w))))
+  const og = w.type === 'cases' && w.cover && String(w.cover).toLowerCase().endsWith('.svg') ? `${siteURL}assets/og/${w.slug}.png`
+    : w.cover && !String(w.cover).toLowerCase().endsWith('.svg') ? siteURL + asset(w.cover, '') : `${siteURL}assets/knot.webp`
+  writeFileSync(path + '/index.html', layout(escape(w.title) + ' — ' + name, excerpt(w), '../../', detail(w), entryPath(w), og, articleJsonLd(w, entryPath(w), og)))
 }
 const lastmod = w => String(w.date || '')
 const locs = [{ p: '', lm: notes.concat(cases, works).map(lastmod).filter(Boolean).sort().at(-1) || '' },

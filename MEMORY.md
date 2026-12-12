@@ -50,3 +50,34 @@
 - 案例社交卡 og:image 用通用 knot 而非逐案图：零生产依赖下 CI 没有 SVG→PNG 光栅器，SVG og 图在多数渠道不渲染，这是机制限制不是偏好。
 - knot.webp 1480w/376KB 仍是最大单文件：主要由 og:image 与大屏 Retina 的 1480w 档消费，多数访客走 880w srcset；重压细线有损，保真优先。
 - CSS 未压缩（约 21KB）：零依赖构建无压缩管线，手写维护期接受；无脚本时 demo 仍是空位（正文与机制图可读），这是刻意的降级而非缺失。
+
+## 第 3 轮（2026-12-12，分支 Ste1venn/javen-web-round3，基于 main@716d056）
+
+### 5 处差距终局裁决
+1. **首页管线一句话——改，新增必填 `stageLine`。** 管线行原只有编号+阶段名+月份（discovery/visits/search 月份为空），阶段名抽象，首访者须滚到卡片区才知每步替谁做什么。`stageLine` 写「帮谁判断什么」（如渠道看板：帮看渠道的人判断多出来的一行是提交还是新人），与下方卡片 `summary` 的设问句分工不同：索引行答职责、卡片答要解的题，不构成复读；六句全部出自各篇正文已有事实，无新数字。validate 必填、Pages CMS 必填（summary 之后）、README 字段约定同步。版式为阶段名下一行灰字；390px 实测月份须 `white-space:nowrap`+`flex:0 0 auto` 防逐字折行，metrics 的长月份会让该行行文变窄（3 行），无溢出。
+2. **案例 og:image——改，走光栅化路线 (a)。** 新增 `scripts/make-og.mjs`：用本机 Chrome 把六张 SVG 封面渲染为 1200×630 PNG 入库 `assets/og/<slug>.png`（14.8–39.1KB/张，共约 177KB），build 引用、validate 校验存在（缺失报错指名）、README 写更新流程。CI 不重新渲染（无光栅器），只验存在：可复现性以入库文件为准，脚本只保证来源可追溯，不同系统字体差异只影响重生成时的抗锯齿细节。笔记与首页继续回退 knot.webp，works 继续用各自 webp 封面。附带：全站补 `twitter:card`/`twitter:image`，Article JSON-LD 补 `image` 字段。
+3. **机制图与正文同题——逐案裁决，不删图。** 六篇正文表格（周三同期对照、拆人虚构记录、三份虚构档位差、三决定表、三轮运行表、摘句改写表）与六图信息均不同构，图复刻的是段落流程不是表格；删图还会连带首页卡片封面降级。逐案处置：identity（结构图）、visits（分页失败路径）原样保留；metrics 图下补「还没核清的重复：保留线索，等人核对」；discovery 图下补「挡住的是地址不是人：同址不同成员仍分开看」并同步 coverAlt；evaluation 删空 `<text>` 节点、「待核实」标注从一档柱改到门槛线（与 coverAlt「门槛附近单列待核实」一致）；search 图下补「往期页面留着，过期入口收回」并同步 coverAlt。
+4. **knot 1480w——保留档位、修 `sizes`（名实不符是真缺陷）。** 实测 hero 在 1440/DPR2 下 CSS 宽只有 413px（wrap 封顶 1180px），旧 `sizes="…35vw"` 却按 504px 估算，×2=1008>880 迫使浏览器选 1480w/376KB——多数 Retina 桌面访客实际多付 236KB。改按封顶计算：`(max-width:760px) 74vw, (max-width:1388px) 29.75vw, 413px`。复测：1440/DPR2→880w 小档、1440/DPR3→1480w（确有需要才选大档）、390/DPR2→小档。1480 原文件继续兼作 og:image，不删。
+5. **CSS 未压缩——不做，终局。** 实测 site.css 20681B、gzip 5697B；空白压缩样本 17780B、gzip 5006B，上线只省约 0.67KB。零依赖手写正则有误伤字符串/`calc()` 的风险且损可读性，不值得。本轮改删死样式（.dots/.events/.missing 共 7 行及媒体查询残留），收益可验证、零风险。
+
+### 新发现与修复
+- 第 2 轮自称已去重的 evidence 仍有近逐字复读：metrics/identity/discovery/search 的「已做」与 outcome 同义（固定快照、人/申请/事件分开存、前移到名单前、本地原型完成）。按正文已有过程事实改写五篇 evidence（metrics 改三条已知答案记录先写预期；identity 改原始记录与编号保留、时间标来源、只读回源表；discovery 改补录再导入新增为零、共用地址只记地址；visits 补删除失败保留对应关系；search 改事实单点维护指过去的做法）。evaluation 的 evidence 是方法细节，与 outcome 不复读，未改。
+- 对比度三处未达 AA 已修：nav hover `#777` 白底 4.48:1 → `var(--gray)` #666（5.74:1）；`.prose li::marker` #777→#595959；`.meta span` 分隔符 #767676 在 journal 灰底 #f5f5f5 上仅 4.17:1（小字未达 AA）→#595959（灰底 6.42:1）。SVG 小字 #595959/#555 在 #f5f5f5 上 6.42/6.84:1 均达 AA，未动。
+- StatPick demo 复选框默认蓝色与黑白站脱节，补 `.check-label input { accent-color: var(--ink) }`（实测 rgb(17,17,17)）。
+- 卡片封面原首张豁免懒加载，works 首件（131KB、折叠以下）仍被急加载；改为全部 `loading="lazy"`，hero 由 `fetchpriority=high` 单独保障。
+- hero 高度属性 713 与图片实测 880×714 不符，改 714。
+- 文案：38 篇全量通读+数字复算无误（source-mix 辛普森三段、review-queue 60/126 分钟、matched 28/12/12/48、weekly-report ±25%、denominator 100%/1.6 件、two-hours +5pp）。after-the-click 的 267+11≠334 是未列全渠道非矛盾，未改（改数即编造）。第 2 轮改过处口吻自然，无新矛盾。
+- 死代码复扫：build.js/demos.js/archive.js/pipeline.js/reader.js 无死分支；六张 SVG 无脚本节点（`<script>` 零命中）。颜色/字号字面量仍多（#555 等十余处），本轮不做全量 token 化：单一作者维护期字面量可读性更高，全量替换的回归面大于收益，记为终局决定。
+
+### 验证方法（停轮依据）
+- 浏览器三档 1440/390/380 逐页截图：首页、归档、6 案例、4 作品、长笔记 four-months/source-mix/review-queue；全部页面 `scrollWidth==clientWidth`。
+- 关 JS：ego-browser 无脚本拦截 API，以「剥离全部 `<script>` 标签的 dist 副本」在真实浏览器渲染验证——归档 27 条全在、搜索/筛选 hidden、案例正文与机制图完整、demo 空位不留白洞、dock 不生成；与静态产物核验一致。结论：无脚本时全站可读，脚本仅增强。
+- 键盘：归档焦点序完整、搜索键入即筛、metrics 滑杆方向键可调且 live 区更新、dock 链接聚焦即展开（13px/#111）、range/checkbox 键盘可用。
+- validate 新负测试：删 stageLine、删 og PNG 均被拒并报字段名/路径，恢复后通过；`npm run build` 通过；sitemap 39 条 URL 与改动前一致（无文件名/结构变更）。
+
+### 仍存疑（终局决定，不再重开）
+- 笔记 OG 仍回退通用 knot、works OG 用 webp：逐篇 27 张笔记 OG 的维护成本与收益不匹配；webp 封面在 X/Facebook/LinkedIn 均可渲染。日后如需，再按案例同法扩展脚本。
+- demo 无 JS 时为空位：静态结论在正文表格中已有等价呈现，加 `<noscript>` 只会复述正文，不加。
+- 搜索只索引标题+正文（不含 summary）：与输入框提示一致，如实命中非缺陷；若要搜摘要需改口径并改提示语，留待业主决定。
+- discovery/visits/search 月份仍空、日期仍为入库日、contact 留空只显示 GitHub：业主已定，不动。
+- 本轮之后无已知实质残留：剩余项均为上列已裁决取舍（每项有二选一证据或业主决定在案）。若后续审出新实质问题，仍按「逐页审→修→PR」循环重开新一轮。

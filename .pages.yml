@@ -32,6 +32,7 @@ content:
       - { name: stage, label: 管线阶段, type: string, required: true, description: 渠道看板、身份合并、初筛评测、去重寻访、预约同步、官网检索 }
       - { name: month, label: 工作月份（正文能证才填）, type: string }
       - { name: summary, label: 核心问题, type: text, required: true }
+      - { name: stageLine, label: 管线一句话（点明帮谁判断什么，不复读核心问题，必填）, type: text, required: true }
       - { name: status, label: 进展, type: string }
       - { name: outcome, label: 交付和结论, type: text }
       - { name: evidence, label: 证据与下一步, type: text, required: true, description: 已做（过程事实，不编数字）与下一步怎么验证 }

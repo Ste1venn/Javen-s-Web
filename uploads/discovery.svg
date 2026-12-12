@@ -11,4 +11,5 @@
 <rect x="440" y="150" width="150" height="100" rx="6" fill="#fff" stroke="#181818" stroke-width="1.6"/>
 <text x="515" y="195" font-family="Helvetica Neue, Arial, sans-serif" font-size="17" fill="#181818" text-anchor="middle" font-weight="600">返回名单</text>
 <text x="515" y="222" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" fill="#595959" text-anchor="middle">6 人 · 已排除 4 条</text>
-<text x="340" y="312" font-family="Helvetica Neue, Arial, sans-serif" font-size="14" fill="#555" text-anchor="middle">名单出来之前先检查，不等发信那一刻</text></svg>
+<text x="340" y="312" font-family="Helvetica Neue, Arial, sans-serif" font-size="14" fill="#555" text-anchor="middle">名单出来之前先检查，不等发信那一刻</text>
+<text x="340" y="340" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" fill="#555" text-anchor="middle">挡住的是地址不是人：同址不同成员仍分开看</text></svg>
