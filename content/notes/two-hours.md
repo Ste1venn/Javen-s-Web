@@ -2,6 +2,7 @@
 title: 我把「学半年统计」改成了「给我两小时」
 category: 学习方法
 related: statpick
+topic: 学习与表达
 order: 2
 ---
 我的计划里曾经有这么一行字。

@@ -40,7 +40,25 @@ cover: /uploads/example.jpg
 link: https://example.com
 ```
 
-实习案例的互动演示使用虚构数据。请继续避免上传内部截图、原始记录、真实评测数字或个人资料。演示逻辑在 `assets/demos.js`，现有 `demo` 值分别为 `counts`、`history`、`evaluation`、`orders`。去掉该字段，详情页就会改用封面。
+## 笔记与案例
+
+首页按排序取前五篇笔记。[全部思考](https://ste1venn.github.io/Javen-s-Web/notes/)按 `topic` 自动生成筛选项，`category` 可以写更具体的话题。搜索在浏览器里完成，多个关键词用空格分隔。正文里的二级标题会自动生成桌面阅读目录。
+
+```markdown
+---
+title: 我为什么改了这个决定？
+topic: 协作与决策
+category: 项目复盘
+order: 5
+---
+写下当时碰到的问题。首段会用作摘要，也可以单独填 summary。
+
+## 改变想法的证据
+
+这里是正文。
+```
+
+实习案例用 `status` 标进展、`outcome` 说明交付与局限。互动演示使用虚构数据，请避免上传内部截图、原始记录、真实评测数字或个人资料。演示逻辑在 `assets/demos.js`，现有 `demo` 值包括 `counts`、`history`、`evaluation`、`discovery`、`visits`、`search`、`orders`。去掉该字段，页面仍保留封面和正文。
 
 ## 本地预览
 

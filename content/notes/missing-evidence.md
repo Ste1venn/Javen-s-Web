@@ -2,6 +2,7 @@
 title: 一份没打开的附件，算谁的错误？
 category: AI 评测
 related: evaluation
+topic: AI 与产品
 order: -2
 ---
 假设两份初筛记录，最后都写着「没看到可以验证的作品」。

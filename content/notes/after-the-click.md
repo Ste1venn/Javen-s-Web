@@ -2,6 +2,7 @@
 title: 334 次阅读，有几个人真的打开了文件？
 category: 增长复盘
 related: wechat-html
+topic: 数据与增长
 order: 1
 ---
 今年六月，我在小红书发了一篇笔记，讲怎么在微信里看 HTML 文件。

@@ -32,7 +32,13 @@ const notes = collection('notes')
 const cases = collection('cases')
 const projects = [...cases, ...works]
 const feature = escape(profile.feature || '实习项目')
-const demos = new Set(['counts','history','evaluation','orders'])
+const demos = new Set(['counts','history','evaluation','orders','visits','discovery','search'])
+const topic = note => note.topic || '其他'
+const topics = [...new Set(notes.map(topic))]
+const duration = item => Math.max(1, Math.ceil(item.body.replace(/\s/g,'').length / 380)) + ' 分钟'
+const excerpt = item => item.summary || item.body.split(/\n\n/).find(p => !p.startsWith('#'))?.replace(/[*_`>]/g,'').slice(0,100) || ''
+const headline = title => String(title).split(/(?<=[，？。])/u)
+  .map(part => `<span class="phrase">${escape(part)}</span>`).join('')
 
 const arrow = direction => `<svg class="arrow ${direction}" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12H20M13 5L20 12L13 19"/></svg>`
 const external = (label, url) => /^https?:\/\//i.test(url)
@@ -51,7 +57,8 @@ function prose(text, base) {
   return `<div class="prose">${md.parse(text)}</div>`
 }
 
-function layout(title, description, base, content) {
+const siteURL = 'https://ste1venn.github.io/Javen-s-Web/'
+function layout(title, description, base, content, path = '') {
   return `<!doctype html>
 <html lang="zh-CN">
 <head>
@@ -59,6 +66,12 @@ function layout(title, description, base, content) {
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>${title}</title>
   <meta name="description" content="${escape(description)}">
+  <link rel="canonical" href="${siteURL}${path}">
+  <meta property="og:title" content="${title}">
+  <meta property="og:description" content="${escape(description)}">
+  <meta property="og:url" content="${siteURL}${path}">
+  <meta property="og:type" content="${base === '../../' ? 'article' : 'website'}">
+  <meta property="og:image" content="${siteURL}assets/knot.webp">
   <link rel="icon" href="${base}assets/mark.svg">
   <link rel="stylesheet" href="${base}assets/site.css">
 </head>
@@ -68,7 +81,7 @@ function layout(title, description, base, content) {
     <nav aria-label="主导航">
       ${cases.length ? `<a href="${base}#cases">实习</a>` : ''}
       <a href="${base}#work">作品</a>
-      ${notes.length ? `<a href="${base}#notes">思考</a>` : ''}
+      ${notes.length ? `<a href="${base}notes/">思考</a>` : ''}
       <a href="${base}#about">关于我</a>
       ${github}
     </nav>
@@ -81,7 +94,7 @@ function layout(title, description, base, content) {
 
 function card(w, i) {
   return `<a class="project" href="${entryPath(w)}">
-    <div class="cover">${w.cover ? `<img src="${escape(asset(w.cover, './'))}" alt="" ${i ? 'loading="lazy"' : ''}>` :
+    <div class="cover">${w.type === 'cases' ? `<small>${String(i+1).padStart(2,'0')}</small>` : ''}${w.cover ? `<img src="${escape(asset(w.cover, './'))}" alt="" ${i ? 'loading="lazy"' : ''}>` :
       `<span>${String(i+1).padStart(2,'0')}</span>`}</div>
     <div class="description">
       <h3>${escape(w.title)} ${arrow('out')}</h3>
@@ -102,7 +115,7 @@ function related(item) {
   const entries = isNote ? projects.filter(w => w.slug === item.related)
     : notes.filter(n => n.related === item.slug)
   if (!entries.length) return ''
-  return `<aside><h2>${isNote ? '相关作品' : '相关思考'}</h2>
+  return `<aside><h2>${isNote ? '相关项目' : '相关思考'}</h2>
     ${entries.map(entry => row(entry, '../../')).join('')}</aside>`
 }
 
@@ -113,7 +126,7 @@ const home = `
       <p>${escape(profile.intro)}</p>
       <div class="actions">
         <a class="button" href="#${cases.length ? 'cases' : 'work'}">${cases.length ? '看实习项目' : '浏览作品'} ${arrow('down')}</a>
-        ${notes.length ? `<a class="reading" href="#notes">读我的笔记 ${arrow('right')}</a>` : ''}
+        ${notes.length ? `<a class="reading" href="notes/">读我的笔记 ${arrow('right')}</a>` : ''}
       </div>
     </div>
     <img class="knot" src="assets/knot.webp" alt="" width="1480" height="1200" fetchpriority="high">
@@ -128,8 +141,9 @@ const home = `
     <div class="gallery">${works.map(card).join('\n') || '<p class="empty">新的作品正在准备中。</p>'}</div>
   </section>
   ${notes.length ? `<section id="notes">
-    <h2>思考<sup>${String(notes.length).padStart(2,'0')}</sup></h2>
-    <div>${notes.map(note => row(note)).join('')}</div>
+    <div class="section-title"><h2>思考选读</h2>
+      <a class="reading" href="notes/">全部 ${notes.length} 篇 ${arrow('right')}</a></div>
+    <div>${notes.slice(0,5).map(note => row(note)).join('')}</div>
   </section>` : ''}
   <section id="about">
     <h2>关于我</h2>
@@ -141,25 +155,71 @@ cpSync('assets','dist/assets',{recursive:true})
 if (existsSync('uploads')) cpSync('uploads','dist/uploads',{recursive:true})
 writeFileSync('dist/index.html', layout(name + ' — 个人作品集', profile.intro, './', home))
 
-for (const w of [...projects, ...notes]) {
+const archive = `<section class="archive">
+  <div class="section-title"><h1>思考<sup aria-live="polite">${notes.length}</sup></h1>
+    <label class="lookup" hidden><svg viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+      <input type="search" placeholder="搜索标题和正文" aria-label="搜索标题和正文"></label>
+  </div>
+  <div class="library">
+    <div class="filters" role="group" aria-label="按主题筛选" hidden>
+      ${['',...topics].map(t => `<button data-filter="${escape(t)}">${escape(t || '全部')}<small>${t ? notes.filter(n => topic(n) === t).length : notes.length}</small></button>`).join('')}
+    </div>
+    <div class="results">
+      ${notes.map(n => `<a class="entry" href="../${entryPath(n)}" data-topic="${escape(topic(n))}" data-text="${escape(n.body)}">
+        <div class="meta">${escape(topic(n))} <span>/</span> ${escape(n.category)} · ${duration(n)}</div>
+        <h2><span>${headline(n.title)}</span> ${arrow('out')}</h2><p>${escape(excerpt(n))}</p>
+      </a>`).join('')}
+      <p class="empty" hidden>没有匹配的笔记。<button>清空筛选</button></p>
+    </div>
+  </div>
+  <script src="../assets/archive.js" defer></script>
+</section>`
+mkdirSync('dist/notes',{recursive:true})
+writeFileSync('dist/notes/index.html', layout('思考 — '+name, topics.join('、'), '../', archive, 'notes/'))
+
+function detail(w) {
   const isNote = w.type === 'notes'
   const isCase = w.type === 'cases'
-  const index = cases.indexOf(w)
-  const next = cases[index + 1]
-  const content = `<article class="${isNote ? 'note' : 'work'}">
-    <a class="back" href="../../#${isNote ? 'notes' : isCase ? 'cases' : 'work'}">${arrow('left')} ${isNote ? '思考' : isCase ? feature : '个人作品'}</a>
-    <h1>${escape(w.title)}</h1>
-    <div class="byline"><div class="meta">${isCase ? feature + ' · ' : ''}${meta(w)}</div>
-      ${external(escape(w.linkLabel || '打开项目'), w.link)}</div>
-    ${isCase ? `<p class="question">${escape(w.summary)}</p>` : ''}
-    ${demos.has(w.demo) ? `<div data-demo="${w.demo}"></div><script defer src="../../assets/demos.js"></script>` :
-      w.cover ? `<img class="detail" src="${escape(asset(w.cover,'../../'))}" alt="">` : ''}
+  const siblings = isNote ? notes.filter(note => topic(note) === topic(w)) : isCase ? cases : works
+  const index = siblings.indexOf(w)
+  const next = siblings[index + 1]
+  const back = isNote ? 'notes/' : isCase ? '#cases' : '#work'
+  const backLabel = isNote ? '全部思考' : isCase ? feature : '个人作品'
+  const end = isCase ? '#work' : isNote ? 'notes/' : notes.length ? 'notes/' : '#work'
+  const endLabel = end === 'notes/' ? '浏览全部思考' : '看个人作品'
+  const kind = isNote ? 'note' : isCase ? 'study' : 'work'
+  const heading = isCase ? `${String(index+1).padStart(2,'0')} &nbsp; / &nbsp; ${escape(w.category)}` :
+    isNote ? `${escape(topic(w))} &nbsp; / &nbsp; ${escape(w.category)}` : meta(w)
+  const image = w.cover ? `<img class="detail" src="${escape(asset(w.cover,'../../'))}" alt="">` : ''
+  const intro = `<div class="intro">
+    <div class="meta">${heading}${isNote ? ' · '+duration(w) : ''}</div>
+    <h1>${headline(w.title)}</h1>
+    ${w.summary ? `<p class="question">${escape(w.summary)}</p>` : ''}
+    ${w.outcome ? `<p class="outcome">${escape(w.outcome)}</p>` : ''}
+    ${w.status ? `<div class="status">${escape(w.status)}</div>` : ''}
+    ${external(escape(w.linkLabel || '打开项目'), w.link)}
+  </div>`
+  return `<article class="${kind}">
+    <a class="back" href="../../${back}">${arrow('left')} ${backLabel}</a>
+    <div class="lead${image ? ' illustrated' : ''}">${intro}${image}</div>
+    <div class="reading-column">
+    ${demos.has(w.demo) ? `<div data-demo="${w.demo}"></div><script type="module" src="../../assets/demos.js"></script>` :
+      ''}
     ${prose(w.body || escape(w.summary), '../../')}
     ${related(w)}
-    ${isCase ? `<a class="next" href="${next ? '../../' + entryPath(next) : '../../#work'}">${next ? '下一篇 · ' + escape(next.title) : '看个人作品'} ${arrow('right')}</a>` : ''}
+    <a class="next" href="../../${next ? entryPath(next) : end}">${next ? '下一篇 · ' + escape(next.title) : endLabel} ${arrow('right')}</a>
+    </div>
+    <script type="module" src="../../assets/reader.js"></script>
   </article>`
+}
+for (const w of [...projects, ...notes]) {
   const path = `dist/${w.type}/${w.slug}`
   mkdirSync(path, { recursive:true })
-  writeFileSync(path + '/index.html', layout(escape(w.title)+' — '+name, w.summary || w.body.split('\n')[0], '../../', content))
+  writeFileSync(path + '/index.html', layout(escape(w.title)+' — '+name, excerpt(w), '../../', detail(w), entryPath(w)))
 }
+const locations = ['', 'notes/', ...projects.map(entryPath), ...notes.map(entryPath)]
+writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${locations.map(path => `  <url><loc>${siteURL}${path}</loc></url>`).join('\n')}
+</urlset>\n`)
 console.log(`已生成首页、${cases.length} 篇案例、${works.length} 个作品页和 ${notes.length} 篇思考`)

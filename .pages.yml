@@ -26,6 +26,8 @@ content:
       - { name: title, label: 项目名, type: string, required: true }
       - { name: category, label: 方向, type: string }
       - { name: summary, label: 核心问题, type: text }
+      - { name: status, label: 进展, type: string }
+      - { name: outcome, label: 交付和结论, type: text }
       - { name: cover, label: 封面, type: image }
       - { name: demo, label: 互动示例（新案例留空）, type: string }
       - { name: order, label: 排序, type: number }
@@ -62,6 +64,8 @@ content:
     fields:
       - { name: title, label: 标题, type: string, required: true }
       - { name: category, label: 话题, type: string }
+      - { name: topic, label: 归档主题, type: string, description: 数据与增长、AI 与产品、协作与决策、学习与表达，也可以自定义 }
+      - { name: summary, label: 摘要（留空自动摘取首段）, type: text }
       - { name: related, label: 关联项目文件名（去掉 .md）, type: string }
       - { name: order, label: 排序, type: number }
       - { name: draft, label: 暂不展示, type: boolean, default: false }
