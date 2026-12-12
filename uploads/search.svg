@@ -15,4 +15,5 @@
 <path d="M310 302h44" stroke="#181818" stroke-width="1.6"/>
 <rect x="362" y="280" width="180" height="44" rx="6" fill="#181818"/>
 <text x="452" y="309" font-family="Helvetica Neue, Arial, sans-serif" font-size="15" fill="#fff" text-anchor="middle" font-weight="600">申请说明</text>
-<text x="330" y="368" font-family="Helvetica Neue, Arial, sans-serif" font-size="14" fill="#555" text-anchor="middle">三种问法，各有一个明确落点；关掉脚本也能读到要求</text></svg>
+<text x="330" y="368" font-family="Helvetica Neue, Arial, sans-serif" font-size="14" fill="#555" text-anchor="middle">三种问法，各有一个明确落点；关掉脚本也能读到要求</text>
+<text x="330" y="389" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" fill="#555" text-anchor="middle">往期页面留着，过期入口收回</text></svg>
