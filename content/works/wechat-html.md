@@ -4,6 +4,7 @@ year: 2026
 category: 小程序原型
 summary: 为了在聊天里读网页报告，我试了三种渲染方式。
 cover: /uploads/reader.webp
+coverAlt: "三张叠放的卡片，黑色卡片印代码尖括号符号"
 link: https://github.com/Ste1venn/WX_HTML
 linkLabel: 查看原型源码
 order: 2

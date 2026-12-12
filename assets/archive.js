@@ -54,4 +54,3 @@ empty.querySelector('button').onclick = () => { input.value = ''; topic = ''; fi
 document.querySelector('.filters').hidden = false
 document.querySelector('.lookup').hidden = false
 filter()
-if (input.value.trim()) loadIndex().then(() => filter())

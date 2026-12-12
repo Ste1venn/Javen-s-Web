@@ -4,6 +4,7 @@ year: 2026
 category: 统计练习
 summary: 用 108 道业务题，练习选方法、查前提和解释结果。
 cover: /uploads/statpick.webp
+coverAlt: "黑色封面：白色波纹线条与 StatPick 字样"
 link: https://ste1venn.github.io/statpick/
 linkLabel: 打开训练场
 demo: orders

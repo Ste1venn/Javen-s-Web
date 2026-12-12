@@ -3,9 +3,9 @@
 <rect x="90" y="120" width="170" height="74" rx="6" fill="#fff" stroke="#181818" stroke-width="1.6"/>
 <rect x="90" y="206" width="170" height="74" rx="6" fill="#fff" stroke="#181818" stroke-width="1.6"/>
 <text x="175" y="163" font-family="Helvetica Neue, Arial, sans-serif" font-size="16" fill="#181818" text-anchor="middle">九月报名表</text>
-<text x="175" y="190" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" fill="#777" text-anchor="middle">第一次申请</text>
+<text x="175" y="190" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" fill="#595959" text-anchor="middle">第一次申请</text>
 <text x="175" y="249" font-family="Helvetica Neue, Arial, sans-serif" font-size="16" fill="#181818" text-anchor="middle">十一月再次申请</text>
-<text x="175" y="276" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" fill="#777" text-anchor="middle">带着新作品</text>
+<text x="175" y="276" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" fill="#595959" text-anchor="middle">带着新作品</text>
 <path d="M260 157h70M260 243h70M330 157v86" stroke="#181818" stroke-width="1.6" fill="none"/>
 <circle cx="330" cy="200" r="26" fill="#181818"/>
 <text x="330" y="206" font-family="Helvetica Neue, Arial, sans-serif" font-size="14" fill="#fff" text-anchor="middle" font-weight="600">同一人</text>
