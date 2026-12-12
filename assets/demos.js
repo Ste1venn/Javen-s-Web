@@ -45,7 +45,7 @@ function orders() {
 
 function threshold() {
   root.innerHTML = `<div class="demo">
-    <div class="caption">虚构示例 · 仅演示取舍（五档，人工推荐 15 份）。拖门槛试试：漏掉与待核实之间的交换。</div>
+    <div class="caption">虚构示例 · 仅演示取舍（五档，取案例正文的三份虚构申请）。拖门槛试试：漏掉与待核实之间的交换。</div>
     <label class="demo-label" for="cut">门槛：从第几档起约谈 <output></output></label>
     <input id="cut" type="range" min="1" max="5" value="3">
     <div aria-live="polite" aria-atomic="true"></div>
