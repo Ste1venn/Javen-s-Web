@@ -1,8 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 400">
-<rect width="660" height="400" fill="#f3f3f3"/>
-<defs>
- <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><path stroke="#222" stroke-width="2" d="M0 0v4"/></pattern>
- <pattern id="line" width="3" height="3" patternUnits="userSpaceOnUse"><path stroke="#333" stroke-width="2" d="M0 0v3"/></pattern>
-</defs>
-<g transform="translate(162 228)" stroke-linejoin="round"><path d="M0 0l37 18.5v-46l-37 -18.5Z" stroke="#181818" stroke-width="1.6" fill="url(#line)"/><path d="M37 18.5l108 -54v-46l-108 54Z" stroke="#181818" stroke-width="1.6" fill="#181818"/><path d="M0 -46l37 18.5 108 -54 -37 -18.5Z" stroke="#181818" stroke-width="1.6" fill="white"/></g><g transform="translate(210 252)" stroke-linejoin="round"><path d="M0 0l37 18.5v-100l-37 -18.5Z" stroke="#181818" stroke-width="1.6" fill="url(#line)"/><path d="M37 18.5l108 -54v-100l-108 54Z" stroke="#181818" stroke-width="1.6" fill="#181818"/><path d="M0 -100l37 18.5 108 -54 -37 -18.5Z" stroke="#181818" stroke-width="1.6" fill="white"/></g><g transform="translate(258 276)" stroke-linejoin="round"><path d="M0 0l37 18.5v-81l-37 -18.5Z" stroke="#181818" stroke-width="1.6" fill="url(#line)"/><path d="M37 18.5l108 -54v-81l-108 54Z" stroke="#181818" stroke-width="1.6" fill="#181818"/><path d="M0 -81l37 18.5 108 -54 -37 -18.5Z" stroke="#181818" stroke-width="1.6" fill="white"/></g><g transform="translate(306 300)" stroke-linejoin="round"><path d="M0 0l37 18.5v-151l-37 -18.5Z" stroke="#181818" stroke-width="1.6" fill="url(#line)"/><path d="M37 18.5l108 -54v-151l-108 54Z" stroke="#181818" stroke-width="1.6" fill="#181818"/><path d="M0 -151l37 18.5 108 -54 -37 -18.5Z" stroke="#181818" stroke-width="1.6" fill="white"/></g><g transform="translate(354 324)" stroke-linejoin="round"><path d="M0 0l37 18.5v-216l-37 -18.5Z" stroke="#181818" stroke-width="1.6" fill="url(#line)"/><path d="M37 18.5l108 -54v-216l-108 54Z" stroke="#181818" stroke-width="1.6" fill="#181818"/><path d="M0 -216l37 18.5 108 -54 -37 -18.5Z" stroke="#181818" stroke-width="1.6" fill="white"/></g>
-</svg>
+<rect width="660" height="400" fill="#f5f5f5"/>
+<rect x="242" y="52" width="175" height="38" rx="4" fill="#fff" stroke="#181818" stroke-width="1.6"/>
+<text x="330" y="77" font-family="Helvetica Neue, Arial, sans-serif" font-size="15" fill="#181818" text-anchor="middle">10 份提交</text>
+<path d="M330 90v14M324 98l6 7 6-7" stroke="#181818" stroke-width="1.6" fill="none"/>
+<rect x="222" y="104" width="215" height="38" rx="4" fill="#e8e8e8" stroke="#181818" stroke-width="1.6"/>
+<text x="330" y="129" font-family="Helvetica Neue, Arial, sans-serif" font-size="15" fill="#555" text-anchor="middle">合并本周重复提交</text>
+<path d="M330 142v14M324 150l6 7 6-7" stroke="#181818" stroke-width="1.6" fill="none"/>
+<rect x="200" y="156" width="260" height="38" rx="4" fill="#fff" stroke="#181818" stroke-width="1.6"/>
+<text x="330" y="181" font-family="Helvetica Neue, Arial, sans-serif" font-size="15" fill="#181818" text-anchor="middle">8 位填表人</text>
+<path d="M330 194v14M324 202l6 7 6-7" stroke="#181818" stroke-width="1.6" fill="none"/>
+<rect x="180" y="208" width="300" height="38" rx="4" fill="#e8e8e8" stroke="#181818" stroke-width="1.6"/>
+<text x="330" y="233" font-family="Helvetica Neue, Arial, sans-serif" font-size="15" fill="#555" text-anchor="middle">排除以前出现过的 4 位</text>
+<path d="M330 246v14M324 254l6 7 6-7" stroke="#181818" stroke-width="1.6" fill="none"/>
+<rect x="242" y="260" width="175" height="38" rx="4" fill="#181818" stroke="#181818" stroke-width="1.6"/>
+<text x="330" y="285" font-family="Helvetica Neue, Arial, sans-serif" font-size="15" fill="#fff" text-anchor="middle">4 位净新增</text></svg>

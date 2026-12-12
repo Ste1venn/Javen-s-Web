@@ -308,3 +308,53 @@ article:not(.note) .reading-column { padding-top: 40px; border-top: var(--rule) 
 .track { display: flex; background: #e5e5e5; flex: 1; height: 10px }
 .track i { background: #191919 }
 .track i + i { background: #aaa }
+
+/* 管线签名：首页→案例编号系统，细线母题（Masterpiece 亮点 a/b） */
+.positioning { font-size: clamp(17px,1.5vw,21px); font-weight: 600; line-height: 1.6; color: var(--ink); max-width: 30em; margin-bottom: 10px }
+.hero-contact { margin-top: 18px; font-size: 14px; color: var(--gray) }
+.hero-contact .external { display: inline-flex }
+.pipeline { list-style: none; margin: 26px 0 8px; padding: 0; position: relative }
+.pipeline::before { content:''; position:absolute; left: 27px; top: 8px; bottom: 8px; width: 2px; background: #d9d9d9 }
+.pipeline-progress { position:absolute; left:27px; top:8px; width:2px; height:0; background:#111; transition: height .15s linear }
+.pipeline li { position: relative }
+.pipeline a { display:flex; align-items:center; gap:18px; padding:14px 0; min-height:44px }
+.stage-no { width:56px; height:56px; flex:0 0 56px; display:grid; place-items:center; border-radius:50%; border:2px solid #111; background:#fff; font-weight:700; font-variant-numeric: tabular-nums; position:relative; z-index:1 }
+.stage-name { font-size: clamp(19px,1.8vw,26px); font-weight:600; letter-spacing:-.02em }
+.stage-month { margin-left:auto; color:var(--gray); font-size:14px; text-align:right }
+.pipeline a:hover .stage-name { text-decoration: underline; text-underline-offset: .18em }
+.flow { margin: 0 0 36px }
+.flow img { width:100%; height:auto; border-radius:10px; background:#f5f5f5 }
+.flow figcaption { color:#555; font-size:14px; line-height:1.75; margin-top:10px }
+.evidence { border-top: var(--rule); margin-top:44px; padding-top:28px }
+.evidence h2 { font-size:20px; margin-bottom:12px }
+.evidence p { color:#444; line-height:1.9 }
+.about-positioning { font-size:18px; font-weight:600; line-height:1.65; margin-bottom:16px }
+.about-links { margin-top:20px; display:flex; gap:24px; flex-wrap:wrap }
+.facts { margin-top:36px; border-top: var(--rule); padding-top:20px }
+.facts dt { font-weight:600; margin-top:16px }
+.facts dd { margin:6px 0 0; color:#444; line-height:1.85 }
+.facts a { text-decoration: underline; text-underline-offset:.18em }
+.shelf-blurb { color:var(--gray); font-size:14px; margin-top:8px }
+.archive-intro { color:#555; line-height:1.85; margin-top:14px }
+.archive-intro a { text-decoration: underline; text-underline-offset:.18em }
+.demo-label, .check-label { display:flex; align-items:center; justify-content:space-between; gap:12px; font-weight:600; margin:1.2em 0 .5em }
+.check-label { justify-content:flex-start; cursor:pointer }
+.demo .demo-label output { font-size:14px; color:#555; font-weight:400 }
+.demo input[type=range] { display:block; width:100%; margin:0 0 16px; height:32px; cursor:pointer; accent-color: var(--ink) }
+footer .foot-links { display:inline-flex; gap:22px; align-items:center }
+footer .foot-links .external { display:inline-flex }
+/* 对比度修复：原 #aaa 分隔符在 #fff 上约 2.3:1，不达 AA；改用 #767676（≥4.5:1） */
+.meta span { color:#767676 }
+.meta { color:#595959 }
+@media (max-width:760px){
+  .pipeline::before, .pipeline-progress { left: 21px }
+  .stage-no { width:44px; height:44px; flex-basis:44px; font-size:15px }
+  .stage-month { font-size:13px }
+}
+@media (prefers-reduced-motion: reduce){
+  .pipeline-progress { display:none }
+  .pipeline::before { background:#111 }
+}
+
+.hero .positioning { color: var(--ink) }
+#cases .section-title, .section-title { flex-wrap: wrap }

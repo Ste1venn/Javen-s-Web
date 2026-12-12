@@ -7,6 +7,7 @@ cover: /uploads/reader.webp
 link: https://github.com/Ste1venn/WX_HTML
 linkLabel: 查看原型源码
 order: 2
+date: "2026-12-12"
 ---
 一份 AI 生成的网页报告，发到聊天窗口里，扩展名是 .html。电脑上双击就能看，到了手机微信里，却只剩一个文件。为了看一眼报告，我还得把文件转回电脑。
 
