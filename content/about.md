@@ -1,7 +1,8 @@
 ---
 name: Javen
 feature: SP1 实习项目
-period: 2026 秋冬
+period: 2026.09 — 12
+journal: four-months
 overview: 从一张报名表开始，追到第一次接触、后续沟通和最终判断。这里记录我在团队里做的改动，以及还没能验证的假设。
 intro: "我在 SP1 做人才数据系统和 AI 评测。\n最近在想，怎样让初筛少漏掉值得聊的人？"
 github: https://github.com/Ste1venn

@@ -32,9 +32,10 @@ const notes = collection('notes')
 const cases = collection('cases')
 const projects = [...cases, ...works]
 const feature = escape(profile.feature || '实习项目')
-const demos = new Set(['counts','history','evaluation','orders','visits','discovery','search'])
+const demos = new Set(['counts','history','evaluation','orders','visits','discovery','search','capacity'])
 const topic = note => note.topic || '其他'
 const topics = [...new Set(notes.map(topic))]
+const journal = cases.length && notes.find(n => n.slug === profile.journal)
 const duration = item => Math.max(1, Math.ceil(item.body.replace(/\s/g,'').length / 380)) + ' 分钟'
 const excerpt = item => item.summary || item.body.split(/\n\n/).find(p => !p.startsWith('#'))?.replace(/[*_`>]/g,'').slice(0,100) || ''
 const headline = title => String(title).split(/(?<=[，？。])/u)
@@ -110,13 +111,25 @@ function row(item, base = './') {
     <span>${escape(item.title)}</span>${arrow('out')}</a>`
 }
 
+const connected = (note, project) => String(note.related || '').split(/[,，]/).some(id => id.trim() === project.slug)
 function related(item) {
   const isNote = item.type === 'notes'
-  const entries = isNote ? projects.filter(w => w.slug === item.related)
-    : notes.filter(n => n.related === item.slug)
+  const entries = isNote ? projects.filter(w => connected(item,w))
+    : notes.filter(n => connected(n,item))
   if (!entries.length) return ''
   return `<aside><h2>${isNote ? '相关项目' : '相关思考'}</h2>
     ${entries.map(entry => row(entry, '../../')).join('')}</aside>`
+}
+
+function readingShelf(t) {
+  const group = notes.filter(n => topic(n) === t)
+  const [lead,...others] = group.filter(n => n !== journal).slice(0,3)
+  if (!lead) return ''
+  return `<section class="shelf">
+    <h3><a class="reading" href="notes/?topic=${encodeURIComponent(t)}">${escape(t)} <span>${group.length} 篇</span>${arrow('right')}</a></h3>
+    <a class="pick" href="${entryPath(lead)}"><h4>${headline(lead.title)}</h4><p>${escape(excerpt(lead))}</p></a>
+    ${others.map(n => `<a class="more" href="${entryPath(n)}">${escape(n.title)}${arrow('out')}</a>`).join('')}
+  </section>`
 }
 
 const home = `
@@ -134,6 +147,10 @@ const home = `
   ${cases.length ? `<section id="cases">
     <div class="section-title"><h2>${feature}</h2><span class="meta">${escape(profile.period)}</span></div>
     <p class="overview">${escape(profile.overview)}</p>
+    ${journal ? `<a class="journal" href="${entryPath(journal)}">
+      <div><div class="meta">${escape(journal.category)} &nbsp; / &nbsp; ${duration(journal)}</div>
+        <h3><span>${headline(journal.title)}</span></h3></div>
+      <p>${escape(excerpt(journal))}</p>${arrow('right')}</a>` : ''}
     <div class="gallery">${cases.map(card).join('')}</div>
   </section>` : ''}
   <section id="work">
@@ -143,7 +160,7 @@ const home = `
   ${notes.length ? `<section id="notes">
     <div class="section-title"><h2>思考选读</h2>
       <a class="reading" href="notes/">全部 ${notes.length} 篇 ${arrow('right')}</a></div>
-    <div>${notes.slice(0,5).map(note => row(note)).join('')}</div>
+    <div class="shelves">${topics.map(readingShelf).join('')}</div>
   </section>` : ''}
   <section id="about">
     <h2>关于我</h2>

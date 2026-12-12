@@ -6,6 +6,9 @@ const dots = (total, active, other = 0) =>
 const stats = items => `<div class="stats">${items.map(([label, value]) =>
   `<div>${label}<strong>${value}</strong></div>`).join('')}</div>`
 
+// 15 of the 30 fictional applications were recommended by human reviewers.
+// Each pair gives shared recommendations and model-only recommendations.
+const versions = [[9,1],[11,3],[12,5],[14,7]]
 const examples = {
   discovery: {
     caption: '虚构示例 · 同一份名单，改用手动发信',
@@ -64,8 +67,7 @@ const examples = {
     caption: '虚构数据 · 仅演示取舍，不代表 SP1 的评测数值',
     labels: ['第一版','第二版','第三版','第四版'],
     show(i) {
-      // Of 30 hypothetical examples, human reviewers would advance 15.
-      const [hit, extra] = [[9,1],[11,3],[12,5],[14,7]][i]
+      const [hit, extra] = versions[i]
       const total = hit + extra
       return dots(30, hit, extra) +
         '<div class="legend">黑色为双方都推荐，灰色为仅模型推荐，空心为模型未推荐</div>' +
@@ -87,17 +89,53 @@ const examples = {
   }
 }
 
-const demo = examples[root.dataset.demo]
-root.innerHTML = `<div class="demo">
-  <div class="caption">${demo.caption}</div>
-  <div class="choices">${demo.labels.map(label =>
-    `<button type="button" aria-pressed="false">${label}</button>`).join('')}</div>
-  <div aria-live="polite" aria-atomic="true" class="result"></div>
-</div>`
-const options = root.querySelectorAll('button')
-function select(index) {
-  options.forEach((button,i) => button.setAttribute('aria-pressed', String(i === index)))
-  root.querySelector('.result').innerHTML = demo.show(index)
+function capacity() {
+  root.innerHTML = `<div class="demo capacity">
+    <div class="caption">虚构示例 · 人工推荐 15 份，每份读 6 分钟</div>
+    <label for="limit">今天最多看几份？ <output for="limit"></output></label>
+    <input id="limit" type="range" min="1" max="21" value="10">
+    <div class="legend">双方都推荐的份数 · 灰色部分随顺序变化</div>
+    <div class="ranges"></div>
+    <div class="result" aria-live="polite"></div>
+  </div>`
+  const limit = root.querySelector('input')
+  function update() {
+    const slots = limit.valueAsNumber
+    root.querySelector('output').value = slots + ' 份 / ' + slots * 6 + ' 分钟'
+    root.querySelector('.ranges').innerHTML = versions.map(([hit,extra], i) => {
+      const read = Math.min(slots,hit+extra)
+      const low = Math.max(0,read-extra)
+      const high = Math.min(read,hit)
+      const range = low === high ? low : low + '–' + high
+      return `<div><span>第${'一二三四'[i]}版</span>
+        <span class="track" aria-hidden="true"><i style="width:${100*low/15}%"></i><i style="width:${100*(high-low)/15}%"></i></span>
+        <b>${range} 份</b></div>`
+    }).join('')
+    const [hit, extra] = versions.at(-1)
+    const remaining = hit + extra - slots
+    root.querySelector('.result').textContent = remaining
+      ? `第四版还剩 ${remaining} 份没读。按不同顺序阅读，你会看到双方都推荐的申请最少 ${Math.max(0,slots-extra)} 份，最多 ${Math.min(slots,hit)} 份。`
+      : '四版的推荐名单都能看完，顺序不再影响结果。第四版比第一版多用 66 分钟，净多找到 5 份。'
+  }
+  limit.addEventListener('input',update)
+  update()
 }
-options.forEach((button,i) => button.addEventListener('click', () => select(i)))
-select(0)
+
+function choices(demo) {
+  root.innerHTML = `<div class="demo">
+    <div class="caption">${demo.caption}</div>
+    <div class="choices">${demo.labels.map(label =>
+      `<button type="button" aria-pressed="false">${label}</button>`).join('')}</div>
+    <div aria-live="polite" aria-atomic="true" class="result"></div>
+  </div>`
+  const options = root.querySelectorAll('button')
+  function select(index) {
+    options.forEach((button,i) => button.setAttribute('aria-pressed', String(i === index)))
+    root.querySelector('.result').innerHTML = demo.show(index)
+  }
+  options.forEach((button,i) => button.addEventListener('click', () => select(i)))
+  select(0)
+}
+
+if (root.dataset.demo === 'capacity') capacity()
+else choices(examples[root.dataset.demo])
