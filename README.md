@@ -15,7 +15,7 @@
 
 ## 字段约定
 
-- 每篇文章都要有 `date`（发布日期，表单里用日期选择器）和 `summary`（能独立摘读的一两句）；案例另有 `stage`（管线阶段）、`evidence`（已做的过程事实与下一步验证，不编数字）、`coverAlt`（机制说明）。排序仍用 `order`（数字越小越靠前），留空时按日期新到旧。
+- 每篇文章都要有 `date`（发布日期，表单里用日期选择器）和 `summary`（能独立摘读的一两句）；案例另有 `stage`（管线阶段）、`evidence`（已做的过程事实与下一步验证，不编数字）、`coverAlt`（封面机制说明，与 `cover` 成对填写）。排序仍用 `order`（数字越小越靠前），留空时按日期新到旧。
 - 互动示例只保留改一个量、看到结果的四种：`counts`（净新增计数）、`orders`（均值与中位数）、`threshold`（门槛拖动）、`capacity`（复核预算）。其余情况留空，页面靠机制图与正文静态阅读。
 - 笔记的 `topic` 只填三条路径之一：数据与口径、AI 与协作、写与学；`category` 写更具体的话题。
 
@@ -70,4 +70,4 @@ order: 5
 
 ## 本地预览
 
-安装 Node.js 22+ 和 Python 3，运行 `npm ci`、`node validate.js` 和 `npm run preview`，打开 http://127.0.0.1:4173/ 。修改后执行 `npm run build` 并刷新页面。构建会重新生成 `dist/`，请直接编辑 `content/` 中的内容。
+安装 Node.js 22+ 和 Python 3，运行 `npm ci` 后执行 `npm run preview`（自带 `node validate.js` 校验与构建），打开 http://127.0.0.1:4173/ 。只改内容时也可以先跑 `node validate.js` 再 `npm run build` 并刷新页面。构建会重新生成 `dist/`，请直接编辑 `content/` 中的内容。

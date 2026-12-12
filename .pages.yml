@@ -36,7 +36,7 @@ content:
       - { name: outcome, label: 交付和结论, type: text }
       - { name: evidence, label: 证据与下一步, type: text, required: true, description: 已做（过程事实，不编数字）与下一步怎么验证 }
       - { name: cover, label: 封面, type: image }
-      - { name: coverAlt, label: 封面机制说明（必填，写清图在画什么）, type: text, required: true }
+      - { name: coverAlt, label: 封面机制说明（有封面时必填，写清图在画什么）, type: text, required: false }
       - { name: demo, label: 互动示例（counts/orders/threshold/capacity，其余留空）, type: string }
       - { name: order, label: 排序（管线顺序）, type: number }
       - { name: draft, label: 暂不展示, type: boolean, default: false }
@@ -54,8 +54,9 @@ content:
       - { name: date, label: 发布日期, type: date, required: true }
       - { name: year, label: 年份, type: number }
       - { name: category, label: 类别, type: string }
-      - { name: summary, label: 简介, type: text }
+      - { name: summary, label: 简介, type: text, required: true }
       - { name: cover, label: 封面, type: image }
+      - { name: coverAlt, label: 封面说明（有封面时必填，写清图在画什么）, type: text, required: false }
       - { name: link, label: 作品链接（https 开头）, type: string }
       - { name: linkLabel, label: 链接文字, type: string }
       - { name: demo, label: 互动示例（counts/orders/threshold/capacity，其余留空）, type: string }
@@ -73,8 +74,8 @@ content:
     fields:
       - { name: title, label: 标题, type: string, required: true }
       - { name: date, label: 发布日期, type: date, required: true }
-      - { name: category, label: 话题, type: string }
       - { name: topic, label: 阅读路径, type: string, required: true, description: 数据与口径、AI 与协作、写与学 }
+      - { name: category, label: 话题, type: string }
       - { name: summary, label: 摘要（必填，可独立摘读）, type: text, required: true }
       - { name: demo, label: 互动示例（counts/orders/threshold/capacity，其余留空）, type: string }
       - { name: related, label: 关联项目文件名（去掉 .md，多个用逗号隔开）, type: string }

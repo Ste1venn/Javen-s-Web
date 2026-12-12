@@ -54,7 +54,6 @@ const cases = collection('cases')
 const projects = [...cases, ...works]
 const feature = escape(profile.feature || '实习项目')
 const topic = note => note.topic || '其他'
-const pathOf = note => PATHS.includes(topic(note)) ? topic(note) : '其他'
 const paths = PATHS.filter(t => notes.some(n => topic(n) === t))
 const journal = notes.find(n => n.slug === profile.journal)
 const duration = item => Math.max(1, Math.ceil(String(item.body || '').replace(/\s/g, '').length / 380)) + ' 分钟'
@@ -142,7 +141,7 @@ function caseMeta(w, i) {
 }
 function card(w, i) {
   const isCase = w.type === 'cases'
-  const alt = isCase ? (w.coverAlt || w.title) : (w.title + '截图')
+  const alt = w.coverAlt || (isCase ? w.title : w.title + '截图')
   return `<a class="project" href="${entryPath(w)}">
     <div class="cover">${isCase ? `<small>${String(i + 1).padStart(2, '0')}</small>` : ''}${w.cover ? `<img src="${escape(asset(w.cover, './'))}" alt="${escape(alt)}" ${i ? 'loading="lazy"' : ''}>` :
       `<span>${String(i + 1).padStart(2, '0')}</span>`}</div>
@@ -179,14 +178,13 @@ function readingShelf(t) {
 function pipelineStages() {
   return cases.map((w, i) => {
     const stage = w.stage || w.category || CASE_STAGES[i] || ''
-    return `<li><a href="${entryPath(w)}"><span class="stage-no">${String(i + 1).padStart(2, '0')}</span><span class="stage-name">${escape(stage)}</span><span class="stage-month">${escape(w.month || (w.date ? fmtDate(w.date) : ''))}</span></a></li>`
+    return `<li><a href="${entryPath(w)}"><span class="stage-no">${String(i + 1).padStart(2, '0')}</span><span class="stage-name">${escape(stage)}</span>    <span class="stage-month">${escape(w.month || '')}</span></a></li>`
   }).join('')
 }
-function flowFigure(w, i) {
+function flowFigure(w) {
   if (!w.cover) return ''
   const alt = w.coverAlt || w.title
-  return `<figure class="flow"><img src="${escape(asset(w.cover, '../../'))}" alt="${escape(alt)}">
-    <figcaption>${escape(alt)}</figcaption></figure>`
+  return `<figure class="flow"><img src="${escape(asset(w.cover, '../../'))}" alt="${escape(alt)}"></figure>`
 }
 
 const home = `
@@ -284,7 +282,7 @@ function detail(w) {
   const kind = isNote ? 'note' : isCase ? 'study' : 'work'
   const heading = isCase ? caseMeta(w, index) :
     isNote ? `${escape(topic(w))} &nbsp; / &nbsp; ${escape(w.category || '')} · ${fmtDate(w.date)}` : `${meta(w)}${w.date ? ` <span>/</span> ${fmtDate(w.date)}` : ''}`
-  const image = !isCase && w.cover ? `<img class="detail" src="${escape(asset(w.cover, '../../'))}" alt="${escape(w.title + '截图')}">` : ''
+  const image = !isCase && w.cover ? `<img class="detail" src="${escape(asset(w.cover, '../../'))}" alt="${escape(w.coverAlt || w.title + '截图')}">` : ''
   const intro = `<div class="intro">
     <div class="meta">${heading}${isNote ? ' · ' + duration(w) : ''}</div>
     <h1>${headline(w.title)}</h1>
@@ -300,7 +298,7 @@ function detail(w) {
     <a class="back" href="${backHref}">${arrow('left')} ${backLabel}</a>
     <div class="lead${image ? ' illustrated' : ''}">${intro}${image}</div>
     <div class="reading-column">
-    ${isCase ? flowFigure(w, index) : ''}
+    ${isCase ? flowFigure(w) : ''}
     ${DEMOS.has(w.demo) ? `<div data-demo="${w.demo}"></div><script type="module" src="../../assets/demos.js"></script>` : ''}
     ${prose(w.body || escape(w.summary || ''), '../../')}
     ${isCase && w.evidence ? `<section class="evidence"><h2>证据与下一步</h2><p>${escape(w.evidence)}</p></section>` : ''}
@@ -313,7 +311,7 @@ function detail(w) {
 for (const w of [...projects, ...notes]) {
   const path = `dist/${w.type}/${w.slug}`
   mkdirSync(path, { recursive: true })
-  const og = w.cover ? siteURL + asset(w.cover, '') : `${siteURL}assets/knot.webp`
+  const og = w.cover && !String(w.cover).toLowerCase().endsWith('.svg') ? siteURL + asset(w.cover, '') : `${siteURL}assets/knot.webp`
   writeFileSync(path + '/index.html', layout(escape(w.title) + ' — ' + name, excerpt(w), '../../', detail(w), entryPath(w), og, articleJsonLd(w, entryPath(w))))
 }
 const lastmod = w => String(w.date || '')

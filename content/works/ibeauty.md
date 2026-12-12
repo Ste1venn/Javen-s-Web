@@ -2,8 +2,9 @@
 title: iBeauty
 year: 2026
 category: 文档排版原型
-summary: 让一份 Word 文档换套排版，下载之后还能接着改。
+summary: 让一份 Word 文档换套排版；结构能不能带走，还在验证。
 cover: /uploads/ibeauty.webp
+coverAlt: "文档样张：大号 Aa 与 Type & Space 标题，页眉印 iBeauty / Typography"
 link: https://github.com/Ste1venn/iBeauty
 linkLabel: 查看原型源码
 order: 3

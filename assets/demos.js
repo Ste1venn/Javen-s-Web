@@ -7,7 +7,7 @@ const versions = [[9, 1], [11, 3], [12, 5], [14, 7]] // 双方都推荐、仅模
 
 function counts() {
   root.innerHTML = `<div class="demo">
-    <div class="caption">模拟数据 · 推广费 600 元。拖动「以前出现过的人」看看每人成本怎么变。</div>
+    <div class="caption">模拟数据 · 10 份提交合并重复后剩 8 人，推广费 600 元。拖动「以前出现过的人」看看每人成本怎么变。</div>
     <label class="demo-label" for="seen">以前出现过的人 <output></output></label>
     <input id="seen" type="range" min="0" max="7" value="0">
     <div aria-live="polite" aria-atomic="true"></div>
@@ -46,7 +46,7 @@ function orders() {
 function threshold() {
   root.innerHTML = `<div class="demo">
     <div class="caption">虚构示例 · 仅演示取舍（五档，人工推荐 15 份）。拖门槛试试：漏掉与待核实之间的交换。</div>
-    <label class="demo-label" for="cut">门槛：高于此档才约谈 <output></output></label>
+    <label class="demo-label" for="cut">门槛：从第几档起约谈 <output></output></label>
     <input id="cut" type="range" min="1" max="5" value="3">
     <div aria-live="polite" aria-atomic="true"></div>
   </div>`
