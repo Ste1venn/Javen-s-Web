@@ -100,3 +100,25 @@
 - `content/about.md` 的 `date` 字段无人消费：build 从不读 profile.date，.pages.yml 的 about 表单也没有该字段，validate 也不要求它。删或留对渲染零影响，本轮只记录不删——是否给 about 正规加日期字段（连同 CMS 表单与消费方）留待业主决定，不为清理而清理。
 - knot 先大图后小窗的缓存复用、笔记 OG 回退 knot、demo 无 JS 空位、CSS 不压缩不 token 化、月份留空与入库日、contact 留空：均为前几轮已裁决取舍，本轮实测未发现新的失败证据，不重开。
 - 本轮除上列 caption 一处外无其他实质缺陷；该处修复合并后，可按停轮规则收束——后续若再审出，将按同一流程重开新一轮。
+
+## 第 5 轮（2026-12-12，分支 Ste1venn/javen-web-round5，基于 main@c81f7d9，含 PR #4）
+
+### 第 0 项清理（协调者已裁决，先行执行）
+- 删除 `content/about.md` 的 `date` 字段：删前 grep 全仓证实无人消费（build 从不读 `profile.date`、`.pages.yml` about 表单无此字段、validate 不要求）；删后 `node validate.js` 与 `npm run build` 通过，dist 与删前基线逐字节相同（全部 URL 与渲染不变）。
+
+### 审计覆盖（独立重审，方法与结论）
+- 文案：38 篇全量通读（about+6 案例+4 作品+27 笔记正文与 frontmatter，案例六篇逐字、作品四篇与数字型笔记逐字、其余笔记通读）。数字独立复算全过：metrics 600/10=60、600/4=150、12 对 20/8/25 的 −40%/+50%/48%、差十三人；source-mix 三段 30%/35%、10%/11.25%、合计 26→16、期望 30.25、+4.25/−14.25pp 闭环、少十个报名/多七个/少六十人；review-queue 60/126 分钟、漏 6/1、剩 11 份、最差 3 份；matched 28/12/12/48 与第二组 20/5 差 15、合计换手 24（最多 80）；denominator 8/(4×2)=100%、8/5=1.6；weekly-report ±25%；two-hours +5pp；time 一天等待/三天延迟；StatPick 36×3=108、30+25+25+20=100、前三步满分 80；discovery 十人命中六人返回；after-the-click 267+11 未列全渠道（56 次无归属），沿用第 3/4 轮「非矛盾」裁决。四演示算术逐项核：counts seen=4 时净新增 4、¥150 与正文一致；orders 含团购均值 ¥1402.9/中位数 ¥270、去掉后 ¥253.6/¥250；threshold 三样本与 evaluation 正文表格逐格一致（默认门槛 3 档、拖到 4 档复现正文「漏掉一次」）；capacity 四版 10/14/17/21 与 review-queue 一致、区间公式在 slots=10 时给出 3–10 份。六案例 summary（问题）/stageLine（职责）/outcome（交付）/evidence（过程事实+下一步）互不复读、不矛盾。半角标点夹中文扫描零命中；search.md 一处「#过了半年」经源文件核对为误报（源文件无此字符，系终端输出折行，渲染标题层级正常）。
+- 导出：脚本逐页核 37 个详情页的 description/og:description/og:title/og:url/canonical/twitter:card/twitter:image 与 JSON-LD（headline/description/datePublished/url/image），与 frontmatter 及预期 og 规则逐一相等、零错误；首页 Person JSON-LD、归档描述正确；sitemap 39 条 URL 集合与预期完全一致、lastmod 全为入库日 2026-12-12；六张案例 OG PNG 均为 1200×630（14.8–39.1KB）。
+- 排版：ego-browser 三档 1440/390/380 × 15 页（首页、归档、6 案例、4 作品、four-months/source-mix/review-queue）共 45 次加载，全部 `scrollWidth==clientWidth` 且无元素越界；截图抽查首页（1440/390）、metrics 案例、归档（390）版式正常。
+- 无障碍：键盘走查归档焦点序（品牌→导航→搜索框），搜索「报名率」只剩 source-mix 且 URL 带 q；metrics 滑杆方向键 seen 0→2、live 区净新增 8→6、¥75→¥100；StatPick 复选框空格可切换（均值 ¥253.6/中位数 ¥250）；checkbox/range 用 UA 默认 outline（`:focus-visible` 命中、CSS 2px dashed 只覆盖 a/button，焦点仍可见，搜索框由 `.lookup:focus-within` 边框指示，未判缺陷）。对比度按实测色值复算全部文字达 AA：#666 白底 5.74、#595959 白底 7.0/灰底 6.42、#606060 demo 灰底 5.77、#555 灰底 6.84、placeholder #595959 7.0、nav hover #666 5.74、button 白字黑底 18.88；72px 封面回退数字 #767676/#eee 3.91 按大字 AA 过且现站无此渲染。reduced-motion 实测：matchMedia 命中、管线生长脚本不注入只留完整黑线、scroll-behavior 变 auto、transition 清零。dock 在 1440 下聚焦展开 13px、当前项 #111。alt/coverAlt 与图实逐张核：四件 works 封面（StatPick 黑封面波纹、reader 三叠卡代码符号、iBeauty 大号 Aa 与 iBeauty/Typography 页眉、本站首页界面）与六张案例机制图（含 metrics 图上 10 份→8 位→4 位与正文/demo 一致）均相符。
+- 降级：剥全部站点 `<script>` 的 dist 副本在真实浏览器渲染——归档 27 条全可见、搜索与筛选保持 hidden；六案例机制图 naturalWidth>0（SVG 内在宽 248）且正文、表格完整；demo 为空位但正文表格等价信息在；首页 6 段管线静态完整、无生长层；dock 不生成。
+- 性能：dist 共 1,313,682B（删两条死 CSS 后）；site.css 20,376B（不压缩裁决不变）。knot 选档清缓存实测：1440/DPR2、390/DPR2 均选 880w 小图，1440/DPR3 选 1480w（同 profile 先下大图再缩窗复用缓存大图，UA 允许，沿用第 4 轮裁决）；首页卡片图 10 张全 lazy，hero 有 fetchpriority=high。
+- 构建/CMS：validate 正测试通过，隔离副本十项负测试全拒并报字段名（删 stageLine、date 2026-02-30、stage 错字、cover 无 coverAlt、coverAlt 无 cover、demo 非白名单、缺 OG PNG、related 不存在、works 封面无 coverAlt、journal 不存在）；`.pages.yml` 四表必填与 validate 一致（notes topic 表单必填、validate 以默认「其他」兜底，属表单更严的既有分工）；README 字段约定与模板逐一对齐；workflow 为 push/PR/main+手动触发、PR 不部署、构建前先 validate。
+- 死代码：CSS 75 个类在 dist HTML/JS/build 中全有引用；六张 SVG 无脚本节点与空文本节点；build/demos/archive/pipeline/reader 无死分支。但元素/结构选择器扫描发现 2 条永不命中的规则（见下「发现」），第 4 轮按类名扫描未覆盖此类。
+
+### 发现并修复（1 组、2 条死 CSS 规则）
+- `.flow figcaption`（第 2 轮删图注后遗留的孤儿规则）与 `.prose + .external`（build 模板从不产生该相邻结构）在全部 dist 页面命中数为 0（浏览器 querySelectorAll 实测 + 模板结构核对），属死代码残留。删除两行后重建：HTML 与其余产物与基线逐字节相同，仅 site.css 少这两行（20517→20376B），validate 通过、URL 不变。.prose pre 当前无命中但作者可用围栏代码块产生，保留不算死代码。
+
+### 结论与仍存疑
+- 除上列 2 条死 CSS 外，本轮八个维度无实质缺陷；连同第 0 项 `about.date` 删除，本轮 PR 共删 3 行（2 内容/样式文件），渲染零变化。合并后可按停轮规则收束；若再审出，按同一流程重开新一轮。
+- 既有裁决不重开：knot 缓存复用选大图、笔记 OG 回退 knot、demo 无 JS 空位、CSS 不压缩不 token 化、月份留空与入库日、contact 留空只显示 GitHub、after-the-click 渠道数未列全（非矛盾）。
