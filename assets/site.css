@@ -94,7 +94,6 @@ h3 svg { max-width: 22px }
 .prose a { text-decoration: underline; text-underline-offset: .18em }
 .prose pre { overflow: auto }
 .prose h3 { margin-top: 1.6em; font-size: 1.35em; color: var(--ink) }
-.prose + .external { margin-top: 32px; font-weight: 500 }
 footer { padding: 30px 0; font-size: 14px; color: var(--gray) }
 article { margin: 52px auto 100px; max-width: 1080px }
 article h1 { font-size: clamp(38px,5vw,64px); margin: 14px 0 22px; letter-spacing: -.045em }
@@ -310,7 +309,6 @@ article:not(.note) .reading-column { padding-top: 40px; border-top: var(--rule) 
 .pipeline a:hover .stage-name { text-decoration: underline; text-underline-offset: .18em }
 .flow { margin: 0 0 36px }
 .flow img { width:100%; height:auto; border-radius:10px; background:#f5f5f5 }
-.flow figcaption { color:#555; font-size:14px; line-height:1.75; margin-top:10px }
 .evidence { border-top: var(--rule); margin-top:44px; padding-top:28px }
 .evidence h2 { font-size:20px; margin-bottom:12px }
 .evidence p { color:#444; line-height:1.9 }
